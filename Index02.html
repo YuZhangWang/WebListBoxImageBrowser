@@ -1,0 +1,96 @@
+<!--
+  @author: YuZhangWang
+  @date: 2022-02-13 17:35:41
+  @link: https://yuzhang.wang/
+-->
+
+<!-- 项目2  设计简易福彩投注程序 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>设计简易福彩投注程序</title>
+    <link type="text/css" rel="stylesheet" href="Style02.css">
+</head>
+
+<body>
+    <div class="box">
+        <img src="ico_7l.gif" align="left">
+        <br /><br /><br />
+        <h3 align="center">简易福彩投注程序</h3>
+        <table align="center">
+            <tr>
+                <td>
+                    彩票号码&nbsp;<input type="text" id="lottery1">
+                </td>
+                <td>
+                    <input type="button" onclick="PlaceFirstBet()" value="投注">
+                </td>
+                <td rowspan="3">
+                    <input type="button" style="width:50px;height:70px" onclick="ClearLotteryFields()" value="清空">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    彩票号码&nbsp;<input type="text" id="lottery2">
+                </td>
+                <td>
+                    <input type="button" onclick="PlaceSecondBet()" value="投注">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    彩票号码&nbsp;<input type="text" id="lottery3">
+                </td>
+                <td>
+                    <input type="button" onclick="PlaceThirdBet()" value="投注">
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script language="JavaScript">
+        const LotteryElements = [
+            document.getElementById("lottery1"),
+            document.getElementById("lottery2"),
+            document.getElementById("lottery3")
+        ];
+
+        function PlaceFirstBet()
+        {
+            GenerateLotteryNumbers(LotteryElements[0]);
+        }
+
+        function PlaceSecondBet()
+        {
+            GenerateLotteryNumbers(LotteryElements[1]);
+        }
+
+        function PlaceThirdBet()
+        {
+            GenerateLotteryNumbers(LotteryElements[2]);
+        }
+
+        function GenerateLotteryNumbers(LotteryElement)
+        {
+            const RandomNumbers = Array.from(
+            {
+                length: 8
+            }, () => Math.floor(Math.random() * 100));
+            LotteryElement.value = RandomNumbers.join(" ");
+        }
+
+        function ClearLotteryFields()
+        {
+            LotteryElements.forEach((LotteryElement) =>
+            {
+                LotteryElement.value = "";
+            });
+        }
+    </script>
+</body>
+
+</html>

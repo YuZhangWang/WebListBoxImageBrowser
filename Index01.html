@@ -1,0 +1,51 @@
+<!--
+  @author: YuZhangWang
+  @date: 2022-02-13 17:35:41
+  @link: https://yuzhang.wang/
+-->
+
+<!-- 项目一 列表框图像浏览器 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>列表框图像浏览器</title>
+</head>
+
+<body>
+    <p align="center">
+        <img src="img1.jpg" width="300" height="300" id="show">
+    </p>
+
+    <div align="center">
+        <form>
+            列表框图像浏览器
+            <select id="selection" onchange="ChangeImage()">
+                <option value="img1.jpg">选择图像</option>
+                <option value="img2.jpg">卡通图片2</option>
+                <option value="img3.jpg">卡通图片3</option>
+            </select>
+        </form>
+    </div>
+
+    <script language="JavaScript">
+        function GetElement(ElementId)
+        {
+            return document.getElementById(ElementId);
+        }
+
+        function ChangeImage()
+        {
+            const SelectionElement = GetElement("selection");
+            const ShowElement = GetElement("show");
+            const SelectedIndex = SelectionElement.selectedIndex;
+            if (SelectedIndex >= 0)
+            {
+                ShowElement.src = SelectionElement.options[SelectedIndex].value;
+            }
+        }
+    </script>
+</body>
+
+</html>
